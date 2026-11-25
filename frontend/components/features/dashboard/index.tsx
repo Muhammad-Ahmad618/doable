@@ -27,7 +27,7 @@ import { SectionError } from "@/components/shared/error-block";
 
 const ChartAreaInteractive = dynamic(
   () =>
-    import("@/components/features/dashboard/taskCompletionChaart").then(
+    import("@/components/features/dashboard/taskCompletionChart").then(
       (m) => m.ChartAreaInteractive,
     ),
   { loading: () => <ChartSkeleton /> },
@@ -185,27 +185,8 @@ export function Dashboard() {
                 message="Could not load recent tasks."
                 onRetry={refetchRecentTasks}
               />
-            ) : recentTasks?.length === 0 ? (
-              <div className="rounded-xl border border-border bg-card shadow-sm">
-                <div className="px-5 py-3 border-b border-border">
-                  <h2 className="text-base font-semibold tracking-tight">
-                    Recent Tasks
-                  </h2>
-                </div>
-                <div>
-                  <div className="mt-5 flex flex-col items-center justify-center rounded-xl border p-10 text-center">
-                    <p className="text-sm font-medium">No tasks found</p>
-                    <p className="text-sm text-muted-foreground">
-                      Create a task to get started.
-                    </p>
-                  </div>
-                </div>
-              </div>
             ) : (
-              <RecentTaskTable
-                tasks={recentTasks || []}
-                onView={handleView}
-              />
+              <RecentTaskTable tasks={recentTasks || []} onView={handleView} />
             )}
           </div>
         </div>

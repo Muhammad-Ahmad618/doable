@@ -80,7 +80,7 @@ const TaskRow = memo(function TaskRow({
                 ? "default"
                 : "secondary"
           }
-          className="rounded-md"
+          className={`rounded-md ${task.priority === "low" ? "dark:text-green-400" : ""}`}
         >
           {task?.priority}
         </Badge>

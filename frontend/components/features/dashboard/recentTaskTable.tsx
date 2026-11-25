@@ -42,12 +42,16 @@ const priorityStyle: Record<string, { pill: string; dot: string }> = {
     dot: "bg-amber-500 dark:bg-amber-400",
   },
   low: {
-    pill: "bg-slate-500/10 text-slate-600 ring-slate-500/20 dark:text-slate-400",
-    dot: "bg-slate-400 dark:bg-slate-500",
+    pill: "bg-green-500/10 text-green-600 ring-green-500/20 dark:text-green-400",
+    dot: "bg-green-400 dark:bg-green-500",
   },
 };
 
-const PriorityPill = memo(function PriorityPill({ priority }: { priority: string }) {
+const PriorityPill = memo(function PriorityPill({
+  priority,
+}: {
+  priority: string;
+}) {
   const s = priorityStyle[priority] ?? priorityStyle.low;
   return (
     <span

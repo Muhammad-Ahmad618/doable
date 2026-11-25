@@ -2,11 +2,11 @@ import dynamic from "next/dynamic";
 import { WorkspaceCardSkeleton } from "@/components/custom/workspace-card-skeleton";
 const Workspace = dynamic(
   () => import("@/components/features/workspace").then((m) => m.Workspace),
-  { loading: () => <WorkspaceCardSkeleton /> }
+  { loading: () => <WorkspaceCardSkeleton /> },
 );
 
 export const metadata = {
-  title: "Workspegs | Doable",
+  title: "Workspace | Doable",
   description:
     "Create and manage your own workspaces with customtion settings.",
 };
