@@ -154,6 +154,7 @@ export const createDueSoonNotifications = async () => {
     FROM tasks t
     WHERE t.status != 'completed'
       AND t.deleted_at IS NULL
+      AND t.parent_task_id IS NULL
       AND t.due_date::date BETWEEN ${TODAY} AND ${TODAY} + 1
       AND NOT EXISTS (
         SELECT 1 FROM notifications n
@@ -175,6 +176,7 @@ export const createOverNotifications = async () => {
     FROM tasks t
     WHERE t.status != 'completed'
       AND t.deleted_at IS NULL
+      AND t.parent_task_id IS NULL
       AND t.due_date::date < ${TODAY}
       AND NOT EXISTS (
         SELECT 1 FROM notifications n
