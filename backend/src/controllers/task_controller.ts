@@ -14,7 +14,6 @@ import {
   removeSubtaskService,
   removeTaskService,
   saveTaskBreakdownService,
-  TaskStatus,
   toggleSubtaskStatusService,
   updateTaskDetailsService,
   updateTaskDueDateService,
@@ -22,6 +21,7 @@ import {
   updateTaskStatusService,
 } from "@/services/task_service.js";
 import { AppError } from "@/utils/app_error.js";
+import { TaskStatus } from "@/Types/tasks.js";
 
 // Fetch All Tasks Accross DB
 export const fetchAllTasks = async (req: Request, res: Response) => {
