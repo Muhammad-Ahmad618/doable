@@ -14,6 +14,7 @@ import {
 } from "@/models/users_model.js";
 import { AppError } from "@/utils/app_error.js";
 import { uploadImage } from "@/utils/upload_image.js";
+import { UpdateUserPreferencesInput } from "@/Types/preferences.js";
 
 const DEFAULT_USER_PREFERENCES = {
   in_app_notifications: true,
@@ -23,14 +24,6 @@ const DEFAULT_USER_PREFERENCES = {
   comment_mentions: true,
   email_notifications: false,
 };
-
-export interface UpdateUserPreferencesInput {
-  in_app_notifications?: boolean;
-  at_risk_alerts?: boolean;
-  task_assigned?: boolean;
-  task_due_soon?: boolean;
-  comment_mentions?: boolean;
-}
 
 export const fetchAllUsersService = async (
   limit: number,

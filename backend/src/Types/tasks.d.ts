@@ -30,3 +30,32 @@ export interface taskRiskReport {
   ontrack: task[];
   assessment: string;
 }
+
+export type TaskStatus = "pending" | "in_progress" | "completed";
+export type TaskPriority = "low" | "medium" | "high";
+export type SubtaskStatus = "pending" | "completed";
+
+export interface CreateTaskInput {
+  title: string;
+  description: string;
+  workspace_id?: number;
+  assigned_to?: number;
+  priority: TaskPriority;
+  due_date: string;
+}
+
+export interface UpdateTaskDetailsInput {
+  title: string;
+  description: string;
+  status: TaskStatus;
+  assigned_to?: number;
+  priority: TaskPriority;
+  due_date: string;
+}
+
+export interface SubtaskInput {
+  title: string;
+  description: string;
+  priority: TaskPriority;
+  due_date?: Date;
+}

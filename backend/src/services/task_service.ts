@@ -29,35 +29,14 @@ import {
 } from "@/services/ai_service.js";
 import { AppError } from "@/utils/app_error.js";
 import { notifyTaskParticipants, notifyUser } from "@/utils/notify_user.js";
-
-export type TaskStatus = "pending" | "in_progress" | "completed";
-export type TaskPriority = "low" | "medium" | "high";
-export type SubtaskStatus = "pending" | "completed";
-
-export interface CreateTaskInput {
-  title: string;
-  description: string;
-  workspace_id?: number;
-  assigned_to?: number;
-  priority: TaskPriority;
-  due_date: string;
-}
-
-export interface UpdateTaskDetailsInput {
-  title: string;
-  description: string;
-  status: TaskStatus;
-  assigned_to?: number;
-  priority: TaskPriority;
-  due_date: string;
-}
-
-export interface SubtaskInput {
-  title: string;
-  description: string;
-  priority: TaskPriority;
-  due_date?: Date;
-}
+import {
+  TaskStatus,
+  TaskPriority,
+  SubtaskStatus,
+  CreateTaskInput,
+  UpdateTaskDetailsInput,
+  SubtaskInput,
+} from "@/Types/tasks.js";
 
 const getStartOfToday = () => {
   const startOfToday = new Date();
