@@ -13,6 +13,7 @@ import notificationRoutes from "./routes/notifications.js";
 import feedbackRoutes from "@/routes/feedback.js";
 import healthRoute from "@/routes/health.js";
 import chatRoute from "@/routes/chat.js";
+import { ErrorHandler } from "./middleware/error_handler.js";
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -48,6 +49,8 @@ app.use("/api/v1", workspaceRoutes);
 app.use("/api/v1", PersonalDashBoardRoutes);
 app.use("/api/v1", feedbackRoutes);
 app.use("/api/v1", chatRoute);
+
+app.use(ErrorHandler);
 
 server.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
